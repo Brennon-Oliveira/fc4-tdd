@@ -32,6 +32,14 @@ describe("Property Entity", () => {
     }).toThrow("O número máximo de hóspedes deve ser maior que zero");
   });
 
+  it("deve lançar um erro se o preço base por noite for zero ou negativo", () => {
+    for (const price of [0, -1]) {
+      expect(() => {
+        new Property("1", "Casa", "Descrição", 4, price);
+      }).toThrow("O preço base por noite deve ser maior que zero.");
+    }
+  });
+
   it("deve validar o número máximo de hóspedes", () => {
     const property = new Property("1", "Casa de Campo", "Descrição", 5, 150);
 

@@ -7,6 +7,22 @@ import { UserMapper } from "./user_mapper";
 
 export class BookingMapper {
   static toDomain(entity: BookingEntity, property?: Property): Booking {
+    if (!property && !entity.property) {
+      throw new Error("A propriedade é obrigatória.");
+    }
+    if (!entity.guest) {
+      throw new Error("O hóspede é obrigatório.");
+    }
+    if (!entity.startDate) {
+      throw new Error("A data de início é obrigatória.");
+    }
+    if (!entity.endDate) {
+      throw new Error("A data de término é obrigatória.");
+    }
+    if (entity.guestCount == null) {
+      throw new Error("O número de hóspedes é obrigatório.");
+    }
+
     const guest = UserMapper.toDomain(entity.guest);
     const dateRange = new DateRange(entity.startDate, entity.endDate);
 
